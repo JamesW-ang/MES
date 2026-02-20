@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 使用 net8.0-windows 以支持设计器：net6.0-windows 已不受支持，设计器可能无法打开 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWPF>true</UseWPF>
+    <!-- 抑制 NU1701：部分 NuGet 包按 .NET Framework 还原，与 net8.0-windows 兼容性警告 -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SQLite 数据库访问（与 net8.0-windows 匹配） -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <!-- JSON 序列化 -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <!-- 串口通信 -->
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+    <!-- 图表控件 -->
+    <PackageReference Include="LiveCharts.WinForms" Version="0.9.7" />
+    <!-- Excel导出 -->
+    <PackageReference Include="EPPlus" Version="7.5.2" />
+    <!-- PDF导出 -->
+    <PackageReference Include="iTextSharp" Version="5.5.13.3" />
+    <!-- Modbus通信：核心库 + 串口扩展（Serial 提供 CreateRtuMaster(SerialPort)） -->
+    <!-- NModbus 版本需 >= 3.0.81 以匹配 NModbus.Serial 3.0.81 的要求 -->
+    <PackageReference Include="NModbus" Version="3.0.81" />
+    <PackageReference Include="NModbus.Serial" Version="3.0.81" />
+    <!-- OPC通信（使用已解析版本避免 NU1603） -->
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua" Version="1.5.376.213" />
+  </ItemGroup>
+
+</Project>
